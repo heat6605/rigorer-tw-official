@@ -21,7 +21,7 @@ export function SiteHeader({ active }: { active: "catalog" | "styles" | "fonts" 
         <a className={active === "faq" ? "active" : ""} href="/faq">常見問題</a>
       </span>
       <span className="nav-group">
-        <a className={active === "member" ? "active" : ""} href="/member">會員登記</a>
+        <a href={LINE_URL} target="_blank" rel="noreferrer">LINE 客服</a>
         <a href={ORDER_STATUS_URL}>訂單查詢</a>
       </span>
     </nav>
@@ -45,7 +45,7 @@ export function SiteFooter() {
           <a href="/styles">款式</a>
           <a href="/fonts">字體</a>
           <a href="/faq">常見問題</a>
-          <a href="/member">會員登記</a>
+          <a href={LINE_URL} target="_blank" rel="noreferrer">LINE 客服</a>
           <a href={ORDER_STATUS_URL}>訂單查詢</a>
         </div>
       </nav>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { LINE_URL } from "../catalog";
 import { SiteFooter, SiteHeader } from "../components/SiteHeader";
 
 type FontCategory = "english" | "chinese";
@@ -114,7 +115,7 @@ export default function FontsPage() {
     setCompletionWarning("");
   };
 
-  const goToOrderSummary = () => {
+  const goToLine = () => {
     if (!playerName.trim()) {
       setCompletionWarning("請先填寫隊伍名稱，並選擇一款中文或英文字體。");
       return;
@@ -129,7 +130,7 @@ export default function FontsPage() {
       fontId:selectedFont.id, fontName:selectedFont.name, fontCategory:selectedFont.category,
     })); }
     catch { /* device-local selection is optional */ }
-    window.location.href = "/order-summary";
+    window.location.href = LINE_URL;
   };
 
   return <main className="site-shell page-soft"><style>{fontFaceCss}</style>
@@ -154,7 +155,7 @@ export default function FontsPage() {
             <div>{Array.from({ length: pageCount }, (_, page) => <button type="button" className={page === fontPage ? "active" : ""} aria-current={page === fontPage ? "page" : undefined} onClick={() => setFontPage(page)} key={page}>{page + 1}</button>)}</div>
             <button type="button" className="font-page-arrow" disabled={fontPage === pageCount - 1} onClick={() => setFontPage((page) => page + 1)}>下一頁 →</button>
           </nav>
-          <button className="continue-btn font-complete-action" type="button" onClick={goToOrderSummary}>下一步・產生訂購文字<span>→</span></button>
+          <button className="continue-btn font-complete-action" type="button" onClick={goToLine}>完成選擇・前往 LINE 官方客服<span>↗</span></button>
           {completionWarning && <p className="font-completion-warning" role="alert" aria-live="polite">{completionWarning}</p>}
         </div>
 
