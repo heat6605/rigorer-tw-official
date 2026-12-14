@@ -94,6 +94,11 @@ export default function StylesPage() {
             />)}</div>
             <div className="actions"><button className="back-btn" type="button" onClick={() => goTo(1)}>← 返回選款式</button>{selectedStyle.side === "團體" ? <ActionButton disabled={!selectedVariant} onClick={() => { saveSelection(); window.location.href = LINE_URL; }}>前往 LINE 客服詢問</ActionButton> : <ActionButton disabled={!selectedVariant} onClick={goToFonts}>下一步・填寫隊名與選擇字體</ActionButton>}</div>
           </div>
+          {selectedStyle.side === "團體" && (selectedStyle.code === "Z622314599-4" || selectedStyle.code === "Z122314599") && <aside className="style-product-guide" aria-label="套裝尺寸表">
+            <a href="/size-guides/team-outfit-top.jpg" target="_blank" rel="noreferrer" aria-label="放大查看上衣尺寸表"><img src="/size-guides/team-outfit-top.jpg" alt="套裝上衣尺寸表" /></a>
+            <a href="/size-guides/team-outfit-pants.jpg" target="_blank" rel="noreferrer" aria-label="放大查看褲子尺寸表"><img src="/size-guides/team-outfit-pants.jpg" alt="套裝褲子尺寸表" /></a>
+            <p>點擊圖片可放大查看</p>
+          </aside>}
           {selectedStyle.side !== "團體" && <aside className="style-product-guide" aria-label={`${guideSide}籃球商品資訊與尺寸表`}>
             <a href={`/size-guides/${guidePrefix}-info.jpg`} target="_blank" rel="noreferrer" aria-label={`放大查看${guideSide}籃球產品資訊`}>
               <img src={`/size-guides/${guidePrefix}-info.jpg`} alt={`${guideSide}籃球產品資訊`} />
