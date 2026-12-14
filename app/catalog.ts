@@ -5,7 +5,7 @@ export type JerseyStyle = { name: string; code?: string; price?: string; thumbna
 export const LINE_URL = "https://line.me/R/ti/p/@471uklmn";
 export const teamStyles: (JerseyStyle & { side: "團體" })[] = [
   { side: "團體", name: "兒童客製套裝", code: "Z622314599-4", price: "價格洽詢", thumbnail: "https://zz-b2b-pro.oss-cn-guangzhou.aliyuncs.com/17131512557129105.png", variants: [{ name: "黑", image: "https://zz-b2b-pro.oss-cn-guangzhou.aliyuncs.com/17131512557129105.png" }] },
-  { side: "團體", name: "成人客製套裝", code: "Z122314599", price: "價格洽詢", variants: [{ name: "黑", image: "https://zzshop.zhunzhe.cn/upload/goods/%E6%88%90%E4%BA%BA%E9%BB%91_16807671564164.jpg" }, { name: "寶藍", image: "https://zzshop.zhunzhe.cn/upload/goods/%E6%88%90%E4%BA%BA%E5%AE%9D%E8%93%9D_16807671662184.jpg" }] },
+  { side: "團體", name: "定制数码印出场服套装-卢卡", code: "Z122314599", price: "價格洽詢", variants: [{ name: "黑", image: "https://zzshop.zhunzhe.cn/upload/goods/%E6%88%90%E4%BA%BA%E9%BB%91_16807671564164.jpg" }, { name: "寶藍", image: "https://zzshop.zhunzhe.cn/upload/goods/%E6%88%90%E4%BA%BA%E5%AE%9D%E8%93%9D_16807671662184.jpg" }] },
   { side: "團體", name: "訓練包", code: "Z119240102", price: "價格洽詢", variants: [{ name: "黑", image: "https://zzshop.zhunzhe.cn/upload/goods/1_15650785165769.jpg" }] },
 ];
 export const RIGORER_LOGO = "https://media.base44.com/images/public/6a4e51818e5e7fe00b233192/ec9709c5e_.png";
