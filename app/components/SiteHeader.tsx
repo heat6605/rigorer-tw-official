@@ -1,6 +1,6 @@
 import { LINE_URL, RIGORER_LOGO } from "../catalog";
 
-const ORDER_STATUS_URL = "https://order.rigorertw.com";
+const INSTAGRAM_URL = "https://www.instagram.com/rigorer_tw/";
 
 export function SiteHeader({ active }: { active: "catalog" | "styles" | "fonts" | "fitting" | "faq" | "process" | "showcase" | "member" }) {
   return <header className="site-header">
@@ -22,7 +22,7 @@ export function SiteHeader({ active }: { active: "catalog" | "styles" | "fonts" 
       </span>
       <span className="nav-group">
         <a href={LINE_URL} target="_blank" rel="noreferrer">LINE 客服</a>
-        <a href={ORDER_STATUS_URL}>訂單查詢</a>
+        <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">最新消息</a>
       </span>
     </nav>
     <a className="header-line" href={LINE_URL} target="_blank" rel="noreferrer">LINE 客服 <span>↗</span></a>
@@ -46,7 +46,7 @@ export function SiteFooter() {
           <a href="/fonts">字體</a>
           <a href="/faq">常見問題</a>
           <a href={LINE_URL} target="_blank" rel="noreferrer">LINE 客服</a>
-          <a href={ORDER_STATUS_URL}>訂單查詢</a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">最新消息</a>
         </div>
       </nav>
 
