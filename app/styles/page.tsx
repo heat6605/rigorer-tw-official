@@ -5,7 +5,7 @@ import { allStyles, teamStyles, LINE_URL, type JerseyStyle, type Side, type Vari
 import { SiteFooter, SiteHeader } from "../components/SiteHeader";
 
 type Step = 1 | 2;
-type StyleWithSide = JerseyStyle & { side: Side | "團體" };
+type StyleWithSide = JerseyStyle & { side: Side | "團體"; legacyName?: string };
 
 export default function StylesPage() {
   const [step, setStep] = useState<Step>(1);
@@ -29,7 +29,7 @@ export default function StylesPage() {
       if (requestedCategory === "team") setActiveSide("團體");
       if (requestedStyle) {
         const requestedSide = requestedCategory === "double" ? "雙面" : requestedCategory === "single" ? "單面" : requestedCategory === "team" ? "團體" : null;
-        const match = [...allStyles, ...teamStyles].find((item) => item.name === requestedStyle && (!requestedSide || item.side === requestedSide));
+        const match = [...allStyles, ...teamStyles].find((item) => (item.name === requestedStyle || ("legacyName" in item && item.legacyName === requestedStyle)) && (!requestedSide || item.side === requestedSide));
         if (match) {
           setActiveSide(match.side);
           setStyleKey(`${match.side}-${match.name}`);
@@ -38,7 +38,8 @@ export default function StylesPage() {
       }
       const stored = JSON.parse(localStorage.getItem("rigorerSelection") ?? "null");
       if (!requestedStyle && stored?.side && stored?.styleName) {
-        setStyleKey(`${stored.side}-${stored.styleName}`);
+        const saved = [...allStyles, ...teamStyles].find((item) => item.side === stored.side && (item.name === stored.styleName || ("legacyName" in item && item.legacyName === stored.styleName)));
+        setStyleKey(saved ? `${saved.side}-${saved.name}` : null);
         setVariantName(stored.variantName ?? null);
       }
     } catch { /* device-local selection is optional */ }

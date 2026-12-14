@@ -294,6 +294,27 @@ export const catalog: Record<Side, JerseyStyle[]> = {
   ],
 };
 
+export const basketballOriginalNames: Record<string, string> = {
+  "破風": "25FW-CBDL山西市售篮球服",
+  "天際線": "25FW-CBDL浙江广厦市售篮球服",
+  "稜線": "25FW-CBDL浙江稠州市售篮球服",
+  "閃電": "25FW-NBL疾闪电熠市售篮球服",
+  "極星": "25FW-U18广东全运会市售篮球服",
+  "菱格": "25SS-暗纹菱序单面穿篮球服",
+  "叢林獵手": "26FW-海峡杯万能科大市售篮球服",
+  "箭矢": "26FW-海峡杯义守大学市售篮球服",
+  "賽道": "26FW-海峡杯宁大市售篮球服",
+  "獸牙": "26FW-海峡杯华大市售篮球服",
+  "地平線": "26FW-海峡杯健行科大市售篮球服",
+  "先鋒": "26SS-双向箭头篮球服",
+  "經典": "26SS-准高北京四中市售篮球服",
+  "獵鷹": "26SS-准高临平二高市售篮球服",
+  "脈衝": "26SS-准高珊蒂泉市售篮球服",
+  "山脊": "26SS-准高绵阳南山市售篮球服",
+  "電光": "26SS-箭羽如花单面穿篮球服"
+};
+export const basketballDisplayName = (name: string) => basketballOriginalNames[name] ?? name;
+
 const sidePrices: Record<Side, string> = {
   單面: "NT$900／套",
   雙面: "NT$1,290／套",
@@ -301,6 +322,8 @@ const sidePrices: Record<Side, string> = {
 
 export const allStyles = (["單面", "雙面"] as Side[]).flatMap((side) => catalog[side].map((style) => ({
   ...style,
+  legacyName: style.name,
+  name: basketballDisplayName(style.name),
   side,
   price: style.price ?? sidePrices[side],
 })));

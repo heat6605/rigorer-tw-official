@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { SiteFooter, SiteHeader } from "./components/SiteHeader";
 import { orderSteps } from "./orderSteps";
+import { basketballDisplayName } from "./catalog";
 
 const catalogPages = [
   { src: "/catalog/260826_電光_A4.jpg", title: "電光", description: "單面籃球服・尺寸 S–5XL" },
@@ -61,12 +62,12 @@ export default function CatalogPage() {
         <div className={`catalog-spread ${turnDirection === 1 ? "turn-next" : "turn-prev"}`} key={`${pageIndex}-${nextPageIndex}`}>
           {activePages.map((page) => <article className="catalog-active-page" key={page.src}>
             <a href={`/styles?style=${encodeURIComponent(page.title)}`} aria-label={`選擇 ${page.title} 款式並查看配色`}><img src={page.src} alt={`${page.title} A4 款式型錄`} /><span>選擇此款式 →</span></a>
-            <div><small>PAGE {String(page.index + 1).padStart(2, "0")}</small><strong>{page.title}</strong><p>{page.description}</p></div>
+            <div><small>PAGE {String(page.index + 1).padStart(2, "0")}</small><strong>{basketballDisplayName(page.title)}</strong><p>{page.description}</p></div>
           </article>)}
         </div>
         <button className="catalog-turn next" type="button" onClick={() => turnPage(1)} aria-label="下一頁型錄"><small>NEXT</small><span>→</span></button>
       </div>
-      <div className="catalog-page-tabs" aria-label="選擇型錄頁面"><span>{String(pageIndex + 1).padStart(2, "0")}–{String(nextPageIndex + 1).padStart(2, "0")} / {String(catalogPages.length).padStart(2, "0")}</span><div>{catalogPages.map((page, index) => <button className={index === pageIndex || index === nextPageIndex ? "active" : ""} type="button" onClick={() => selectPage(index)} key={page.src} aria-current={index === pageIndex ? "page" : undefined}><i>{String(index + 1).padStart(2, "0")}</i>{page.title}</button>)}</div></div>
+      <div className="catalog-page-tabs" aria-label="選擇型錄頁面"><span>{String(pageIndex + 1).padStart(2, "0")}–{String(nextPageIndex + 1).padStart(2, "0")} / {String(catalogPages.length).padStart(2, "0")}</span><div>{catalogPages.map((page, index) => <button className={index === pageIndex || index === nextPageIndex ? "active" : ""} type="button" onClick={() => selectPage(index)} key={page.src} aria-current={index === pageIndex ? "page" : undefined}><i>{String(index + 1).padStart(2, "0")}</i>{basketballDisplayName(page.title)}</button>)}</div></div>
       <p className="catalog-swipe-hint">使用左右按鈕、鍵盤方向鍵，手機可直接左右滑動翻頁。</p>
     </section>
 
