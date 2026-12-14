@@ -9,13 +9,13 @@ type StyleWithSide = JerseyStyle & { side: Side };
 
 export default function StylesPage() {
   const [step, setStep] = useState<Step>(1);
-  const [activeSide, setActiveSide] = useState<Side>("單面");
+  const [activeSide, setActiveSide] = useState<Side | "團體">("單面");
   const [styleKey, setStyleKey] = useState<string | null>(null);
   const [variantName, setVariantName] = useState<string | null>(null);
   const visibleStyles = useMemo(() => allStyles.filter((item) => item.side === activeSide), [activeSide]);
   const selectedStyle = useMemo<StyleWithSide | null>(() => allStyles.find((item) => `${item.side}-${item.name}` === styleKey) ?? null, [styleKey]);
   const selectedVariant: Variant | null = selectedStyle?.variants.find((item) => item.name === variantName) ?? null;
-  const guideSide: Side = selectedStyle?.side ?? activeSide;
+  const guideSide: Side = selectedStyle?.side ?? (activeSide === "雙面" ? "雙面" : "單面");
   const guidePrefix = guideSide === "雙面" ? "double-basketball" : "single-basketball";
 
   useEffect(() => {
@@ -25,7 +25,8 @@ export default function StylesPage() {
       const requestedCategory = params.get("category");
       if (requestedCategory === "double") setActiveSide("雙面");
       if (requestedCategory === "single") setActiveSide("單面");
-      if (requestedStyle) {
+      if (requestedCategory === "team") setActiveSide("團體");
+      if (requestedStyle && requestedCategory !== "team") {
         const requestedSide: Side | null = requestedCategory === "double" ? "雙面" : requestedCategory === "single" ? "單面" : null;
         const match = allStyles.find((item) => item.name === requestedStyle && (!requestedSide || item.side === requestedSide));
         if (match) {
@@ -66,6 +67,7 @@ export default function StylesPage() {
         <nav className="style-category-tabs" aria-label="球衣款式分類">
           <a className={activeSide === "單面" ? "active" : ""} href="/styles?category=single"><small>BASKETBALL</small><strong>籃球－單面</strong></a>
           <a className={activeSide === "雙面" ? "active" : ""} href="/styles?category=double"><small>BASKETBALL</small><strong>籃球－雙面</strong></a>
+          <a className={activeSide === "團體" ? "active" : ""} href="/styles?category=team"><small>TEAM</small><strong>團體</strong></a>
         </nav>
         {visibleStyles.length > 0 ? <div className="product-grid style-grid direct-style-grid">{visibleStyles.map((item) => {
           const key = `${item.side}-${item.name}`;

@@ -129,7 +129,7 @@ button:focus-visible,a:focus-visible { outline:3px solid rgba(185,152,85,.45); o
 
 .product-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
 .style-grid { grid-template-columns:repeat(3,1fr); }
-.style-category-tabs { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 26px; }
+.style-category-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 26px; }
 .style-category-tabs a { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:17px 19px; border:1px solid var(--line); border-radius:9px; color:#777; text-decoration:none; transition:.2s; }
 .style-category-tabs a:hover { border-color:#aaa; transform:translateY(-2px); }
 .style-category-tabs a.active { border-color:#111; background:#111; color:#fff; }

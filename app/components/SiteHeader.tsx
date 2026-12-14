@@ -13,6 +13,7 @@ export function SiteHeader({ active }: { active: "catalog" | "styles" | "fonts" 
           <div className="nav-submenu">
             <a href="/styles?category=single">籃球－單面</a>
             <a href="/styles?category=double">籃球－雙面</a>
+            <a href="/styles?category=team">團體</a>
           </div>
         </details>
         <a className={active === "fonts" ? "active" : ""} href="/fonts">字體</a>
