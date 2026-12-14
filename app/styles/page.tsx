@@ -74,7 +74,7 @@ export default function StylesPage() {
           const key = `${item.side}-${item.name}`;
           const thumbnail = item.thumbnail ?? item.variants[0].image;
           return <button className={`product-card ${styleKey === key ? "selected" : ""}`} key={key} type="button" onClick={() => chooseStyle(key)} aria-label={`選擇 ${item.name} 並進入配色`}>
-            <span className={`image-wrap ${thumbnail.startsWith("/products/") ? "uploaded-image" : ""}`}><img src={thumbnail} alt={item.name} style={{ objectPosition: item.variants[0].focus }} /></span>
+            <span className={`image-wrap ${thumbnail.startsWith("/products/") || item.side === "團體" ? "uploaded-image" : ""}`}><img src={thumbnail} alt={item.name} style={{ objectPosition: item.variants[0].focus }} /></span>
             <span className="product-meta"><small>{item.side === "團體" ? "團體商品" : `${item.side}籃球服套裝`}</small><strong>{item.name}</strong>{(item.code || item.price) && <em>{[item.code, item.price].filter(Boolean).join("・")}</em>}<i>{styleKey === key ? "✓" : "+"}</i></span>
           </button>;
         })}</div> : <div className="style-category-empty"><span>COMING SOON</span><h2>此分類款式準備中</h2><p>款式整理完成後會陸續上架。</p></div>}
