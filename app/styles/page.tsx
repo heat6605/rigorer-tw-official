@@ -1,21 +1,22 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { allStyles, type JerseyStyle, type Side, type Variant } from "../catalog";
+import { useEffect, useState } from "react";
+import { allStyles, teamStyles, LINE_URL, type JerseyStyle, type Side, type Variant } from "../catalog";
 import { SiteFooter, SiteHeader } from "../components/SiteHeader";
 
 type Step = 1 | 2;
-type StyleWithSide = JerseyStyle & { side: Side };
+type StyleWithSide = JerseyStyle & { side: Side | "團體" };
 
 export default function StylesPage() {
   const [step, setStep] = useState<Step>(1);
   const [activeSide, setActiveSide] = useState<Side | "團體">("單面");
   const [styleKey, setStyleKey] = useState<string | null>(null);
   const [variantName, setVariantName] = useState<string | null>(null);
-  const visibleStyles = useMemo(() => allStyles.filter((item) => item.side === activeSide), [activeSide]);
-  const selectedStyle = useMemo<StyleWithSide | null>(() => allStyles.find((item) => `${item.side}-${item.name}` === styleKey) ?? null, [styleKey]);
+  const styles: StyleWithSide[] = [...allStyles, ...teamStyles];
+  const visibleStyles = styles.filter((item) => item.side === activeSide);
+  const selectedStyle = styles.find((item) => `${item.side}-${item.name}` === styleKey) ?? null;
   const selectedVariant: Variant | null = selectedStyle?.variants.find((item) => item.name === variantName) ?? null;
-  const guideSide: Side = selectedStyle?.side ?? (activeSide === "雙面" ? "雙面" : "單面");
+  const guideSide: Side = selectedStyle?.side === "雙面" || (!selectedStyle && activeSide === "雙面") ? "雙面" : "單面";
   const guidePrefix = guideSide === "雙面" ? "double-basketball" : "single-basketball";
 
   useEffect(() => {
@@ -26,9 +27,9 @@ export default function StylesPage() {
       if (requestedCategory === "double") setActiveSide("雙面");
       if (requestedCategory === "single") setActiveSide("單面");
       if (requestedCategory === "team") setActiveSide("團體");
-      if (requestedStyle && requestedCategory !== "team") {
-        const requestedSide: Side | null = requestedCategory === "double" ? "雙面" : requestedCategory === "single" ? "單面" : null;
-        const match = allStyles.find((item) => item.name === requestedStyle && (!requestedSide || item.side === requestedSide));
+      if (requestedStyle) {
+        const requestedSide = requestedCategory === "double" ? "雙面" : requestedCategory === "single" ? "單面" : requestedCategory === "team" ? "團體" : null;
+        const match = [...allStyles, ...teamStyles].find((item) => item.name === requestedStyle && (!requestedSide || item.side === requestedSide));
         if (match) {
           setActiveSide(match.side);
           setStyleKey(`${match.side}-${match.name}`);
@@ -74,7 +75,7 @@ export default function StylesPage() {
           const thumbnail = item.thumbnail ?? item.variants[0].image;
           return <button className={`product-card ${styleKey === key ? "selected" : ""}`} key={key} type="button" onClick={() => chooseStyle(key)} aria-label={`選擇 ${item.name} 並進入配色`}>
             <span className={`image-wrap ${thumbnail.startsWith("/products/") ? "uploaded-image" : ""}`}><img src={thumbnail} alt={item.name} style={{ objectPosition: item.variants[0].focus }} /></span>
-            <span className="product-meta"><small>{item.side}籃球服套裝</small><strong>{item.name}</strong>{(item.code || item.price) && <em>{[item.code, item.price].filter(Boolean).join("・")}</em>}<i>{styleKey === key ? "✓" : "+"}</i></span>
+            <span className="product-meta"><small>{item.side === "團體" ? "團體商品" : `${item.side}籃球服套裝`}</small><strong>{item.name}</strong>{(item.code || item.price) && <em>{[item.code, item.price].filter(Boolean).join("・")}</em>}<i>{styleKey === key ? "✓" : "+"}</i></span>
           </button>;
         })}</div> : <div className="style-category-empty"><span>COMING SOON</span><h2>此分類款式準備中</h2><p>款式整理完成後會陸續上架。</p></div>}
       </div>}
@@ -91,9 +92,9 @@ export default function StylesPage() {
               selected={variantName === variant.name}
               onSelect={() => setVariantName(variant.name)}
             />)}</div>
-            <div className="actions"><button className="back-btn" type="button" onClick={() => goTo(1)}>← 返回選款式</button><ActionButton disabled={!selectedVariant} onClick={goToFonts}>下一步・填寫隊名與選擇字體</ActionButton></div>
+            <div className="actions"><button className="back-btn" type="button" onClick={() => goTo(1)}>← 返回選款式</button>{selectedStyle.side === "團體" ? <ActionButton disabled={!selectedVariant} onClick={() => { saveSelection(); window.location.href = LINE_URL; }}>前往 LINE 客服詢問</ActionButton> : <ActionButton disabled={!selectedVariant} onClick={goToFonts}>下一步・填寫隊名與選擇字體</ActionButton>}</div>
           </div>
-          <aside className="style-product-guide" aria-label={`${guideSide}籃球商品資訊與尺寸表`}>
+          {selectedStyle.side !== "團體" && <aside className="style-product-guide" aria-label={`${guideSide}籃球商品資訊與尺寸表`}>
             <a href={`/size-guides/${guidePrefix}-info.jpg`} target="_blank" rel="noreferrer" aria-label={`放大查看${guideSide}籃球產品資訊`}>
               <img src={`/size-guides/${guidePrefix}-info.jpg`} alt={`${guideSide}籃球產品資訊`} />
             </a>
@@ -101,7 +102,7 @@ export default function StylesPage() {
               <img src={`/size-guides/${guidePrefix}-size.jpg`} alt={`${guideSide}籃球尺寸表`} />
             </a>
             <p>點擊圖片可放大查看</p>
-          </aside>
+          </aside>}
         </div>
       </div>}
     </div></section>
