@@ -95,6 +95,10 @@ export default function StylesPage() {
             />)}</div>
             <div className="actions"><button className="back-btn" type="button" onClick={() => goTo(1)}>← 返回選款式</button>{selectedStyle.side === "團體" ? <ActionButton disabled={!selectedVariant} onClick={() => { saveSelection(); window.location.href = LINE_URL; }}>前往 LINE 客服詢問</ActionButton> : <ActionButton disabled={!selectedVariant} onClick={goToFonts}>下一步・填寫隊名與選擇字體</ActionButton>}</div>
           </div>
+          {selectedStyle.code === "Z119240102" && <aside className="style-product-guide" aria-label="訓練包商品介紹">
+            {[1, 2, 3, 4, 5, 6].map((number) => <a href={`/products/training-bag-details/${number}.jpg`} target="_blank" rel="noreferrer" key={number} aria-label={`放大查看商品介紹第 ${number} 張`}><img src={`/products/training-bag-details/${number}.jpg`} alt={`訓練包商品介紹第 ${number} 張`} loading="lazy" /></a>)}
+            <p>點擊圖片可放大查看</p>
+          </aside>}
           {selectedStyle.side === "團體" && (selectedStyle.code === "Z622314599-4" || selectedStyle.code === "Z122314599") && <aside className="style-product-guide" aria-label="套裝尺寸表">
             <a href="/size-guides/team-outfit-top.jpg" target="_blank" rel="noreferrer" aria-label="放大查看上衣尺寸表"><img src="/size-guides/team-outfit-top.jpg" alt="套裝上衣尺寸表" /></a>
             <a href="/size-guides/team-outfit-pants.jpg" target="_blank" rel="noreferrer" aria-label="放大查看褲子尺寸表"><img src="/size-guides/team-outfit-pants.jpg" alt="套裝褲子尺寸表" /></a>
